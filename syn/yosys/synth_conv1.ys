@@ -1,0 +1,16 @@
+# Yosys generic gate-level synthesis of the Conv1 compute core (engine + MAC PE + requantizer).
+# Independent of Quartus: shows the RTL is synthesizable, gives a technology-independent
+# cell count, and writes a gate-level netlist used by tb/tb_gate_equiv.sv (gate vs RTL).
+# The memories (M4K blocks on the FPGA) are not part of the netlist.
+# Run from the syn/ directory:  python3 yosys/make_yosys_src.py && yosys -s yosys/synth_conv1.ys -l reports/yosys_synth.log
+read_verilog -sv -defer ../rtl/pkg/conv1_pkg.sv ../rtl/core/mac_pe.sv ../rtl/core/requant_unit.sv yosys_src/conv1d_engine.sv
+hierarchy -check -top conv1d_engine
+proc; opt
+synth -top conv1d_engine -flatten
+opt -full
+abc -g AND,NAND,OR,NOR,XOR,XNOR,MUX
+opt_clean
+rename conv1d_engine conv1d_engine_gate
+tee -o reports/yosys_stat.txt stat
+check -assert
+write_verilog -noattr netlist/conv1d_engine_gates.v

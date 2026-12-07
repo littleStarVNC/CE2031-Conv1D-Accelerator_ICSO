@@ -1,0 +1,190 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+\lstset{basicstyle=\ttfamily\scriptsize,numbers=left,numberstyle=\tiny,numbersep=3pt,xleftmargin=8pt,frame=single,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false}
+% Placeholder box for a figure still to be inserted: replace the call by \includegraphics[...]{figs/NAME.png}
+\newcommand{\figph}[2]{\fbox{\parbox[c][#1][c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\centering\small\textbf{[INSERT FIGURE HERE]}\\ #2}}}
+
+\begin{document}
+\title{Design and FPGA Implementation of a Parameterized INT8 1D Convolution Accelerator Core for ECG Atrial-Fibrillation Detection on Altera DE2}
+\author{\IEEEauthorblockN{Vu Hieu Nghia\IEEEauthorrefmark{1} and Vo Nguyen Cuong\IEEEauthorrefmark{2}}
+\IEEEauthorblockA{Department of Computer Engineering, Vietnam--Korea University of Information and Communication Technology (VKU)\\
+Course: CE2031 Digital IC Design --- Instructor: Dr. Duong Ngoc Phap\\
+\IEEEauthorrefmark{1}Student ID: 23CE.B015, \IEEEauthorrefmark{2}Student ID: 23CE009, Class 23IC}}
+\maketitle
+
+\begin{abstract}
+This paper presents the RTL design, verification and Altera DE2 Cyclone~II (EP2C35F672C6) implementation of a parameterized INT8 one-dimensional convolution accelerator that realizes Conv1 of an ECG atrial-fibrillation (AF) detection CNN: one input channel, eight output channels, kernel 7, stride 2, padding 3, 1250 input samples and a $8\times625$ feature map (35{,}000 MACs). The core reuses a single multiply-accumulate processing element, applies ReLU and integer requantization with a 68-bit product, and needs 31 clock cycles per output (155{,}001 cycles, 3.10~ms at 50~MHz). Against a Python integer golden model, 20{,}000 of 20{,}000 outputs from four real ECG windows are bit-exact, and 56 directed requantization cases pass. A first synthesis reached only 47.0~MHz (slack $-1.277$~ns); registering the multiplier output inside the requantizer closed timing at 50.9~MHz; the final design, which adds an AMBA APB3 register interface, reaches $F_{max}=52.72$~MHz (setup/hold slack $+1.033$/$+0.391$~ns) with 1{,}700 logic elements (5\%). Cycle-exact equivalence to the first version, a gate-level netlist check, concurrent assertions and constrained-random tests were added, and the results were confirmed on the DE2 board.
+\end{abstract}
+\begin{IEEEkeywords}
+SystemVerilog, INT8 quantization, 1D convolution, hardware accelerator, ECG, atrial fibrillation, Altera DE2, Cyclone II, Quartus II.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Atrial fibrillation is the most common sustained cardiac arrhythmia, and its detection from a single-lead ECG on wearable devices is an active topic~\cite{clifford}. Convolutional neural networks detect it accurately, but running them continuously on a battery-powered device is costly, which motivates dedicated accelerators~\cite{sze}. In our earlier wearable AF-detection work we trained a 1D CNN and quantized it to INT8 following integer-only inference~\cite{jacob}. This project turns its first layer, Conv1, into verified hardware for CE2031.
+
+Conv1 is small enough to finish and verify, yet contains every ingredient of an accelerator: a MAC datapath, bias, activation, requantization, zero padding, on-chip memories and a control FSM. The targets were $\ge 50$~MHz, fewer than 5{,}000 logic elements (LEs), bit-exact outputs and a working DE2 demonstration. The scope is Conv1 only; the output is a feature map, not an AF decision.
+
+\section{Algorithm and Quantization}
+Conv1 maps a 1250-sample INT8 window to $8\times625$ outputs, $L_{out}=\lfloor (L_{in}+2P-K)/S\rfloor+1=625$ with $K=7$, $S=2$, $P=3$. For channel $c$ and position $t$,
+\begin{equation}
+acc_{c,t}=b_c+\sum_{k=0}^{6}x[2t+k-3]\,w_{c,k},
+\end{equation}
+where samples outside $[0,1249]$ are zero (padding), $w$ and $x$ are INT8, and $b_c$ and $acc$ are INT32. After ReLU the result is requantized to INT8 with a per-channel 32-bit multiplier $M_0$ and shift $s$ (36--38):
+\begin{equation}
+y=\operatorname{clip}\big((\operatorname{ReLU}(acc)\cdot M_0+2^{s-1})\gg s,\,-127,\,127\big).
+\end{equation}
+The product needs up to 64 bits; the RTL uses a 68-bit signed word so it cannot overflow. Because ReLU precedes requantization, outputs lie in $[0,127]$ (maximum 110 in our test windows).
+
+\section{Architecture and Control}
+\subsection{Hierarchy}
+Fig.~\ref{fig:arch} shows three levels; the RTL is SystemVerilog~\cite{sv}. The DE2 wrapper (\texttt{de2\_conv1\_demo}) debounces KEY1 (about $2^{19}$ cycles, 10.5~ms), selects window, channel and position with the switches, and drives LEDs and seven-segment displays. \texttt{conv1\_accelerator} holds five synchronous ROMs (input $5000\times8$, weights $56\times8$, bias, $M_0$ and shift) and the $5000\times8$ output RAM, 81{,}024 memory bits in total. The core \texttt{conv1d\_engine} contains the FSM, address generator, padding multiplexer, one MAC unit and the requantizer.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figs/arch.png}
+\caption{System block diagram of the final design: DE2 wrapper (synchronisers, APB master, display), accelerator (APB3 slave, ROMs, output RAM) and engine.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Datapath}
+Fig.~\ref{fig:dp} shows the engine datapath. A single INT8$\times$INT8 MAC with a 32-bit accumulator is reused for all 35{,}000 products, trading speed for area. For output $t$ and tap $k$ the input index is $2t+k-3$; if it falls outside the window a multiplexer feeds zero, so no padded copy is stored. The requantizer is a two-stage pipeline: stage~1 registers the 68-bit product, stage~2 rounds, shifts and clips (Listing~\ref{lst:rq}). The delay from \texttt{valid\_i} to \texttt{valid\_o} is two cycles.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figs/datapath.png}
+\caption{Datapath of \texttt{conv1d\_engine}: address generation, padding mux, MAC unit, requantizer and output write.}
+\label{fig:dp}
+\end{figure}
+
+\begin{lstlisting}[language=Verilog,caption={Two-stage requantizer (rtl/core/requant\_unit.sv), simplified.},label={lst:rq}]
+// stage 1: register the product (critical path cut)
+wire signed [67:0] product_comb = acc_ext * m0_ext;
+always_ff @(posedge clk) begin
+  valid_stage1 <= valid_i;
+  product_reg  <= product_comb;
+  shift_reg    <= shift_i;
+end
+// stage 2: round + shift + clip to [-127,127]
+assign product_rounded = product_reg + rounding;
+assign result_wide = product_rounded >>> shift_reg;
+assign result_clipped = clip(result_wide, -127, 127);
+\end{lstlisting}
+
+\subsection{FSM and latency}
+A 13-state FSM (IDLE, BIAS\_WAIT, INIT\_OC, MAC\_SET, MAC\_WAIT, MAC\_DO, REQ\_SET, REQ\_MEM\_WAIT, REQ\_DO, REQ\_WAIT, WRITE, NEXT, DONE) loops over position, channel and tap. Synchronous ROMs add an address and a wait state before each use. One output takes 31 cycles (Fig.~\ref{fig:cyc}): 2 for the bias, $7\times3$ for the taps, 6 for requantization and 2 to store. For 5{,}000 outputs the run takes $5000\times31+1=155{,}001$ cycles, 3.10~ms at 50~MHz, measured in simulation. Only 35{,}000 cycles are MAC cycles (22.6\% utilization), which is acceptable because the application needs a result only about once every few seconds.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figs/cycles.png}
+\caption{Cycle budget of one output: B = bias, t0--t6 = taps (address, wait, MAC), R = requantization, W = write.}
+\label{fig:cyc}
+\end{figure}
+
+\subsection{DE2 wrapper and APB interface}
+SW[1:0] select one of four ECG windows, SW[4:2] the channel and SW[14:5] the output position (0--624; larger values blank the display). KEY1 starts a run (ignored while busy); LEDG0 shows busy and LEDG1 done. HEX1:HEX0 show the INT8 value, HEX4:HEX2 the position, HEX5 the channel and HEX6 the slot. HEX7 (minus sign) never lights because ReLU makes outputs non-negative.
+
+Revision v2 adds a standard AMBA APB3 slave to the accelerator: CTRL (0x00, START and window select), STATUS (0x04, BUSY and sticky DONE), OBS\_ADDR (0x08), OBS\_DATA (0x0C, value and valid bit) and INFO (0x10, constant). Unmapped accesses return PSLVERR and START is ignored while busy. On the board a small APB master replaces the direct wiring; pins, display behaviour and the 155{,}001-cycle latency are unchanged. The FSM now follows the two-process style (13 states, enumeration in a shared package), the reset is synchronised (asynchronous assert, synchronous release), switches pass through two-flop synchronisers and all outputs are registered.
+
+\section{Verification}
+The reference is the integer forward function of the original Python model; four real ECG windows (indices 0, 6, 20, 80) give $4\times8\times625=20{,}000$ expected values. Two revisions exist. \textbf{v1} is the first design demonstrated on the DE2. The final design (\textbf{v2}) adds the APB interface and cleaner RTL; it is verified by simulation as described below and by repeating the board test with its bitstream, where the displayed results were correct.
+
+For v2 a self-checking regression drives only the APB register interface through a bus-functional model, as software would: it starts each window, polls STATUS and reads every result through OBS\_ADDR/OBS\_DATA. Expected values come from the Python golden model via \texttt{\$readmemh}. Besides the real windows, 12 constrained-random input scenarios (uniform, Gaussian, ECG plus noise, sparse, rails, sign-matched to force saturation, boundary impulses, random walk, square wave, ramp) were generated, each with 4 windows. Every output write is also compared on the fly. Concurrent SVA bound to the RTL (53 assertions, 15 cover properties) check the handshake, every legal FSM transition, counter ranges, zero padding, requantizer latency and the APB3 protocol (setup$\rightarrow$access, PSLVERR rules, START pulse). Simulation uses Verilator 5.020, because Icarus cannot run concurrent SVA. Table~\ref{tab:ver} summarizes the results.
+
+\begin{table}[!t]
+\caption{Verification summary}
+\label{tab:ver}
+\centering\small
+\begin{tabular}{p{2.2cm}p{3.5cm}p{1.9cm}}
+\toprule
+Level & Scope & Result\\
+\midrule
+DE2 board & v1 and final bitstream & results match\\
+v1 bit-exact & 4$\times$8$\times$625 outputs & 20{,}000/20{,}000\\
+v1 vs v2 & all ports, 620{,}026 cycles & 0 mismatches\\
+Gate netlist vs RTL & Yosys, 9{,}963 cells & 0 mismatches\\
+v2 APB regr. & 55 runs, real + 12 random & 0 errors\\
+Assertions & 53 SVA, 15 covers & 0 viol., 15/15\\
+Func.\ coverage & slots, ch, pos., values & 41/41 bins\\
+Code coverage & line / branch & 97.7\% / 96.9\%\\
+Mutation test & 7 injected bugs & 7/7 caught\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The remaining 2.3\% line and 3.1\% branch coverage is the \texttt{IN\_CH>1} branch, unreachable for the fixed configuration $C_{in}=1$. Toggle coverage is 66.5\% since upper bits of the 68-bit product never toggle for INT8 data. Random scenarios reach the $+127$ saturation (about 28{,}000 requantizer results), which the real windows never do.
+
+Fig.~\ref{fig:wave} shows one output in GTKWave. The state repeats address, wait and MAC for the seven taps while the tap counter runs 0 to 6. The accumulator starts at the bias ($-533$) and changes once per tap ($-192$, 4380, 6228, 8560, 7525, 8020) to 7075; the requantizer outputs 33 (0x21) and a single write pulse stores it. As a numerical check (slot 0, channel 0, position 102), $x=\{5,6,7,10,14,17,19\}$ and $w=\{11,127,44,53,-23,11,-21\}$ give products summing to 1121; adding the bias $-533$ gives 588 and $y=3$, equal to the golden model and the hardware.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figs/wave.png}
+\caption{GTKWave waveform of one output: state, tap counter, $x$, $w$, accumulator, requantizer result and write pulse.}
+\label{fig:wave}
+\end{figure}
+
+\section{FPGA Implementation Results}
+The design was compiled with Quartus II 13.0 SP1 (WSL) for the EP2C35F672C6~\cite{cyc} with a 20~ns clock constraint. The first run gave $F_{max}=47.0$~MHz with $-1.277$~ns setup slack: every violating path ran through the 68-bit multiply followed by rounding, shifting and clipping in one cycle. Registering the product (Listing~\ref{lst:rq}) costs 7 LEs and one extra cycle per output (150{,}001 $\to$ 155{,}001), leaves the formulas unchanged, and all tests were re-run and remained bit-exact. Table~\ref{tab:syn} lists the results; Fig.~\ref{fig:tq} shows the TimeQuest report.
+
+\begin{table}[!t]
+\caption{Synthesis and timing on EP2C35F672C6 (Final = APB design)}
+\label{tab:syn}
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+Metric & 1st run & v1 & Final\\
+\midrule
+Slow-model $F_{max}$ & 47.0 & 50.9 & 52.72 MHz\\
+Setup slack @ 20 ns & $-1.277$ & $+0.352$ & $+1.033$ ns\\
+Hold slack & -- & $+0.391$ & $+0.391$ ns\\
+End-point TNS & -- & -- & 0.000 ns\\
+Logic elements & -- & 1{,}610 & 1{,}700 (5\%)\\
+Registers & -- & 219 & 352\\
+Memory bits (M4K) & -- & 81{,}024 & 81{,}024\\
+9-bit multipliers & -- & 9 & 9 / 70\\
+I/O pins & -- & 76 & 76\\
+Cycles per window & 150{,}001 & 155{,}001 & 155{,}001\\
+Power (PowerPlay est.) & -- & -- & 169.42~mW\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.85\columnwidth]{figs/timequest.png}
+\caption{TimeQuest results of the final design: Fmax 52.72~MHz, setup slack $+1.033$~ns, hold slack $+0.391$~ns, 20~ns clock.}
+\label{fig:tq}
+\end{figure}
+
+The first version's setup slack was positive but thin (+0.352~ns); we stopped once the target was met, since more pipeline stages would add cycles per output. The final design (with the APB interface) was compiled with the same tool and a constraint file that also contains 3~ns input and output delays and one justified false path (the asynchronous KEY0 reset). It reaches 52.72~MHz with $+1.033$~ns setup and $+0.391$~ns hold slack and zero total negative slack; the added logic costs 90 LEs and 133 registers (synchronisers, APB logic, registered outputs). PowerPlay (vectorless, default 12.5\% toggle rate, output loads assumed 0~pF) estimates a total thermal power of 169.42~mW; this is an estimate, not a board measurement.
+
+\section{Board Test on Altera DE2}
+After programming the DE2~\cite{de2}, we selected a window with SW[1:0], pressed KEY1 until LEDG1 lit, then read HEX1:HEX0 for chosen channel and position and compared it with the golden file (index $slot\times5000+ch\times625+pos$). For example, slot 0, channel 2, position 0 shows 03 and slot 1, channel 2, position 207 shows 6E. A 20-point table covering all four windows, and a 16-point table covering all eight channels, matched the golden values; positions $\ge625$ correctly blank the value display.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.8\columnwidth]{figs/board.jpg}
+\caption{DE2 board during the demonstration (slot 0, channel 2, position 0 $\rightarrow$ 03).}
+\label{fig:board}
+\end{figure}
+
+\section{Conclusion}
+A parameterized INT8 Conv1 core was designed, verified bit-exact on 20{,}000 outputs of real ECG data, closed at 52.7~MHz with 1{,}700 LEs and demonstrated on the DE2 board. Limitations are the single PE (31 cycles per output), the modest timing margin, a power figure that is only a vectorless estimate (169.42~mW), and the Conv1-only scope. Future work: vector-based or board-level power measurement, one PE per output channel (about $8\times$ lower latency), overlapped memory reads, and Conv2, Conv3 and the classifier.
+
+\begin{thebibliography}{00}
+\bibitem{clifford} G. D. Clifford \emph{et al.}, ``AF classification from a short single lead ECG recording: the PhysioNet/Computing in Cardiology Challenge 2017,'' \emph{Computing in Cardiology}, vol. 44, pp. 1--4, 2017.
+\bibitem{sze} V. Sze, Y.-H. Chen, T.-J. Yang, and J. S. Emer, ``Efficient processing of deep neural networks: A tutorial and survey,'' \emph{Proc. IEEE}, vol. 105, no. 12, pp. 2295--2329, 2017.
+\bibitem{jacob} B. Jacob \emph{et al.}, ``Quantization and training of neural networks for efficient integer-arithmetic-only inference,'' in \emph{Proc. IEEE CVPR}, 2018, pp. 2704--2713.
+\bibitem{de2} Terasic Technologies, ``Altera DE2 Development and Education Board User Manual,'' EP2C35F672C6.
+\bibitem{cyc} Altera Corporation, ``Cyclone II Device Handbook.''
+\bibitem{sv} IEEE, ``IEEE Standard 1800-2017: SystemVerilog---Unified Hardware Design, Specification, and Verification Language,'' 2018.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,142 @@
+Info: *******************************************************************
+Info: Running Quartus II 64-Bit PowerPlay Power Analyzer
+	Info: Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+	Info: Processing started: Mon Dec 07 11:44:33 2026
+	Info: Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+	Info: Processing started: Mon Dec 07 11:44:33 2026
+Info: Command: quartus_pow --read_settings_files=on --write_settings_files=off ce2031_conv1_v2 -c ce2031_conv1_v2
+Info (21077): Low junction temperature is 0 degrees C
+Info (21077): High junction temperature is 85 degrees C
+Info (332104): Reading SDC File: '../syn/sdc/conv1_de2.sdc'
+Warning (332153): Family doesn't support jitter analysis.
+Info (223000): Starting Vectorless Power Activity Estimation
+Warning (222013): Relative toggle rates could not be calculated because no clock domain could be identified for some nodes
+Info (223001): Completed Vectorless Power Activity Estimation
+Warning (218001): Found 58 output pins without output pin load capacitance assignment
+	Warning (218002): Pin "LEDG[0]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "LEDG[1]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX0[0]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX0[1]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX0[2]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX0[3]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX0[4]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX0[5]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX0[6]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX1[0]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX1[1]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX1[2]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX1[3]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX1[4]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX1[5]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX1[6]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX2[0]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX2[1]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX2[2]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX2[3]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX2[4]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX2[5]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX2[6]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX3[0]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX3[1]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX3[2]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX3[3]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX3[4]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX3[5]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX3[6]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX4[0]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX4[1]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX4[2]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX4[3]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX4[4]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX4[5]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX4[6]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX5[0]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX5[1]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX5[2]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX5[3]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX5[4]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX5[5]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX5[6]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX6[0]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX6[1]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX6[2]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX6[3]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX6[4]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX6[5]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX6[6]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX7[0]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX7[1]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX7[2]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX7[3]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX7[4]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX7[5]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX7[6]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "LEDG[0]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "LEDG[1]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX0[0]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX0[1]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX0[2]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX0[3]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX0[4]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX0[5]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX0[6]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX1[0]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX1[1]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX1[2]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX1[3]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX1[4]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX1[5]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX1[6]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX2[0]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX2[1]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX2[2]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX2[3]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX2[4]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX2[5]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX2[6]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX3[0]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX3[1]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX3[2]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX3[3]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX3[4]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX3[5]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX3[6]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX4[0]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX4[1]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX4[2]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX4[3]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX4[4]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX4[5]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX4[6]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX5[0]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX5[1]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX5[2]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX5[3]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX5[4]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX5[5]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX5[6]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX6[0]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX6[1]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX6[2]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX6[3]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX6[4]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX6[5]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX6[6]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX7[0]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX7[1]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX7[2]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX7[3]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX7[4]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX7[5]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+	Warning (218002): Pin "HEX7[6]" has no specified output pin load capacitance -- assuming default load capacitance of 0 pF for Power Estimation
+Info (215049): Average toggle rate for this design is 8.585 millions of transitions / sec
+Info (215031): Total thermal power estimate for the design is 169.42 mW
+Info: Quartus II 64-Bit PowerPlay Power Analyzer was successful. 0 errors, 61 warnings
+	Info: Peak virtual memory: 4593 megabytes
+	Info: Processing ended: Mon Dec 07 11:44:35 2026
+	Info: Elapsed time: 00:00:02
+	Info: Total CPU time (on all processors): 00:00:02
+	Info: Peak virtual memory: 4593 megabytes
+	Info: Processing ended: Mon Dec 07 11:44:35 2026
+	Info: Elapsed time: 00:00:02
+	Info: Total CPU time (on all processors): 00:00:02

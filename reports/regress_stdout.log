@@ -1,0 +1,90 @@
+==== CE2031 Conv1D accelerator v2 : APB regression ====
+[T1] register defaults
+[T2] error response and read-only behaviour
+[T3] real ECG windows (golden = expected_conv1.hex)
+  real slot 0: full 5000-output APB readback, 0 mismatches
+  real slot 1: 5000 writes, 5000 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  real slot 2: 5000 writes, 5000 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  real slot 3: 5000 writes, 5000 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+[T4] DONE clear on new START, invalid observation positions
+[T5] reset during computation
+  after-reset slot 2: 5000 writes, 728 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+[T6] constrained-random scenarios (12 x 4 windows)
+  scenario 0
+  scn00 slot 0: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn00 slot 1: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn00 slot 2: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn00 slot 3: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scenario 1
+  scn01 slot 0: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn01 slot 1: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn01 slot 2: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn01 slot 3: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scenario 2
+  scn02 slot 0: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn02 slot 1: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn02 slot 2: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn02 slot 3: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scenario 3
+  scn03 slot 0: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn03 slot 1: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn03 slot 2: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn03 slot 3: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scenario 4
+  scn04 slot 0: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn04 slot 1: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn04 slot 2: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn04 slot 3: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scenario 5
+  scn05 slot 0: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn05 slot 1: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn05 slot 2: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn05 slot 3: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scenario 6
+  scn06 slot 0: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn06 slot 1: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn06 slot 2: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn06 slot 3: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scenario 7
+  scn07 slot 0: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn07 slot 1: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn07 slot 2: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn07 slot 3: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scenario 8
+  scn08 slot 0: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn08 slot 1: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn08 slot 2: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn08 slot 3: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scenario 9
+  scn09 slot 0: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn09 slot 1: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn09 slot 2: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn09 slot 3: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scenario 10
+  scn10 slot 0: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn10 slot 1: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn10 slot 2: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn10 slot 3: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scenario 11
+  scn11 slot 0: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn11 slot 1: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn11 slot 2: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn11 slot 3: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+---- functional coverage ----
+  window slots 0..3        : 4/4
+  real ECG windows         : 4/4
+  output channels 0..7     : 8/8
+  position classes         : 5/5 (first, left pad, middle, right pad, last)
+  value classes            : 3/3 (zero, linear, saturated 127)
+  random scenarios         : 12/12
+  APB error response       : 1/1
+  START rejected when busy : 1/1
+  DONE cleared by START    : 1/1
+  reset during run         : 1/1
+  invalid obs position     : 1/1
+  TOTAL functional bins    : 41/41 (100%)
+runs started: 55, checks: 292, errors: 0
+PASS tb_conv1_regress: all checks passed
+- tb_conv1_regress.sv:322: Verilog $finish
+[SVA] conv1_apb_slave: end of simulation, no assertion violated
+[SVA] conv1d_engine: end of simulation, no assertion violated

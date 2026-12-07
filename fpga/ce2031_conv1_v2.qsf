@@ -1,0 +1,37 @@
+# ce2031_conv1_v2.qsf - Quartus II 13.0 SP1 project for the v2 design (APB + SVA-verified RTL).
+# All paths are relative to this fpga/ directory, so the project builds from any checkout.
+set_global_assignment -name FAMILY "Cyclone II"
+set_global_assignment -name DEVICE EP2C35F672C6
+set_global_assignment -name TOP_LEVEL_ENTITY de2_conv1_demo
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS "AS INPUT TRI-STATED"
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS_NO_OUTPUT_GND "AS INPUT TRI-STATED"
+set_global_assignment -name LAST_QUARTUS_VERSION "13.0 SP1"
+set_global_assignment -name VERILOG_INPUT_VERSION SYSTEMVERILOG_2005
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
+set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
+set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
+set_global_assignment -name POWER_DEFAULT_TOGGLE_RATE "12.5%"
+set_global_assignment -name POWER_DEFAULT_INPUT_IO_TOGGLE_RATE "12.5%"
+# optimise for speed (the design is timing-limited by the requantizer / MAC)
+set_global_assignment -name OPTIMIZATION_TECHNIQUE SPEED
+set_global_assignment -name FITTER_EFFORT "STANDARD FIT"
+source de2_pins.qsf
+
+# --- RTL (the package must be compiled first) ---
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/pkg/conv1_pkg.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/core/mac_pe.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/core/requant_unit.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/core/conv1d_engine.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/mem/sync_rom.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/mem/output_ram.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/bus/conv1_apb_slave.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/bus/apb_master_ctrl.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/top/conv1_accelerator.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/top/de2_conv1_demo.sv
+
+# --- constraints ---
+set_global_assignment -name SDC_FILE ../syn/sdc/conv1_de2.sdc
+
+# memory initialisation files are read with $readmemh from ../mem (relative to this directory)

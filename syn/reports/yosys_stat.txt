@@ -1,0 +1,25 @@
+
+13. Printing statistics.
+
+=== conv1d_engine_gate ===
+
+   Number of wires:               9594
+   Number of wire bits:          10691
+   Number of public wires:          75
+   Number of public wire bits:    1033
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               9963
+     $_AND_                       1946
+     $_DFFE_PN0N_                   21
+     $_DFFE_PN0P_                  205
+     $_DFF_PN0_                     87
+     $_MUX_                        756
+     $_NAND_                      3680
+     $_NOR_                        141
+     $_NOT_                        101
+     $_OR_                         303
+     $_XNOR_                       222
+     $_XOR_                       2501
+

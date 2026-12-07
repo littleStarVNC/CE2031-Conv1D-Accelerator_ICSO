@@ -1,0 +1,135 @@
+{
+  "checkpoint": {
+    "path": "models/af_cnn/af_cnn_best_v1_rerun_f1criteria.pt",
+    "sha256": "da24c0debede114077c5df22ca4679447c61e2cfb0dffff64500dcfc47c489ea"
+  },
+  "metadata": {
+    "path": "reports/af_cnn_int8_quantization_metadata.json",
+    "sha256": "cec9145b812308a93b56e0b67e8b7f2294087f22a57dec8d6579bdc650171e10"
+  },
+  "golden_source": {
+    "path": "scripts/quantization/quant_utils.py",
+    "sha256": "dad027b14ee1f92013c64ab247182a997a76d3b79148ccbd98a0063c71d8e40e"
+  },
+  "vectors": [
+    {
+      "slot": 0,
+      "test_index": 0,
+      "record_id": "A08134",
+      "dataset_label": 0
+    },
+    {
+      "slot": 1,
+      "test_index": 6,
+      "record_id": "A04616",
+      "dataset_label": 0
+    },
+    {
+      "slot": 2,
+      "test_index": 20,
+      "record_id": "A01753",
+      "dataset_label": 1
+    },
+    {
+      "slot": 3,
+      "test_index": 80,
+      "record_id": "A05465",
+      "dataset_label": 1
+    }
+  ],
+  "conv1": {
+    "cin": 1,
+    "cout": 8,
+    "kernel": 7,
+    "stride": 2,
+    "padding": 3,
+    "input_length": 1250,
+    "output_length": 625,
+    "input_scale": 16.426713943481445
+  },
+  "files": [
+    {
+      "path": "mem/input/ecg_test.hex",
+      "source": "data/processed_af/af_test.npz",
+      "source_sha256": "22e305d8baaf2078dce90860cd4a771fc3e50aeb0ee959d4f49c396ad67a74a6",
+      "shape": [
+        4,
+        1250
+      ],
+      "dtype": "int8",
+      "count": 5000,
+      "bits": 8,
+      "sha256": "230ab18d685de704aa16a030604785b832784a91d81ba59f758372191ee1f31a",
+      "generator": "scripts/generate_mem.py"
+    },
+    {
+      "path": "mem/weights/conv1_weight.hex",
+      "source": "models/af_cnn_int8/rtl_weights/conv1_weight_int8.csv",
+      "source_sha256": "0bfba2b9ff7fdecd957f063e1b31a24ca09ca5326892eab7981a6fb59bd64c80",
+      "shape": [
+        8,
+        1,
+        7
+      ],
+      "dtype": "int8",
+      "count": 56,
+      "bits": 8,
+      "sha256": "4cdb05fce073afe471c12c94d45aa7d63a6f2665a31f1d77f8485c485b4e74f4",
+      "generator": "scripts/generate_mem.py"
+    },
+    {
+      "path": "mem/bias/conv1_bias.hex",
+      "source": "models/af_cnn_int8/rtl_weights/conv1_bias_int32.csv",
+      "source_sha256": "9e4453c7c98e8c4a5851cdbd63abb54c858effabe1fb85491e9df6afde7fa514",
+      "shape": [
+        8
+      ],
+      "dtype": "int32",
+      "count": 8,
+      "bits": 32,
+      "sha256": "399572e0839d87d9a31a14dfc7c7cf7f6b57d2f21386d1f1f865e8eeb6d2e4c3",
+      "generator": "scripts/generate_mem.py"
+    },
+    {
+      "path": "mem/requant/conv1_m0.hex",
+      "source": "models/af_cnn_int8/rtl_weights/conv1_requant_M0.csv",
+      "source_sha256": "193ab300dcea97444e7a6b1c0b3b04ece01ecfe110633b69614a46707937864a",
+      "shape": [
+        8
+      ],
+      "dtype": "uint32",
+      "count": 8,
+      "bits": 32,
+      "sha256": "43973d626436ebb416d6dd071de6f9e622f350221bf085c2ee06b935b109f70e",
+      "generator": "scripts/generate_mem.py"
+    },
+    {
+      "path": "mem/requant/conv1_shift.hex",
+      "source": "models/af_cnn_int8/rtl_weights/conv1_requant_shift.csv",
+      "source_sha256": "27148f62557ef1710502da0b91f1c08390588744537cb3ac4fea45e96522ebd8",
+      "shape": [
+        8
+      ],
+      "dtype": "int8",
+      "count": 8,
+      "bits": 8,
+      "sha256": "00872f913a9b9966f3816d524067688318edd138c517d1827819b5e8afce856b",
+      "generator": "scripts/generate_mem.py"
+    },
+    {
+      "path": "golden/expected_conv1.hex",
+      "source": "data/processed_af/af_test.npz",
+      "source_sha256": "22e305d8baaf2078dce90860cd4a771fc3e50aeb0ee959d4f49c396ad67a74a6",
+      "shape": [
+        4,
+        8,
+        625
+      ],
+      "dtype": "int8",
+      "count": 20000,
+      "bits": 8,
+      "sha256": "bd22c6e2d5588e3b063d468247717873bd4303e713e8fd0bdf112318f30dbc08",
+      "generator": "scripts/generate_mem.py"
+    }
+  ]
+}

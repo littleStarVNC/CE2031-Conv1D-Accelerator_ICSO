@@ -1,0 +1,8 @@
+M1 requant: rounding term removed: self-checking testbench
+M2 requant: positive clip 127 -> 126: self-checking testbench
+M3 engine: ReLU disabled: SVA assertion
+M4 engine: zero padding off by one: self-checking testbench
+M5 apb: PSLVERR never asserted: SVA assertion
+M6 apb: START accepted while busy: SVA assertion
+M7 engine: ic/k tap counter terminal value wrong: self-checking testbench
+mutation score: 7 / 7 detected

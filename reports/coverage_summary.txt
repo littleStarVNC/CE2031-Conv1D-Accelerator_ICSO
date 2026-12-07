@@ -1,0 +1,2 @@
+Total coverage (551/605) 91.00%
+See lines with '%00' in ../reports/annotated_cov

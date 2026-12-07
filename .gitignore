@@ -1,0 +1,6 @@
+tb/obj_*/
+obj_dir/
+*.o
+*.a
+__pycache__/
+*.vcd

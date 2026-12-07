@@ -1,0 +1,14 @@
+cd tb && verilator --binary --timing --assert -Wno-fatal -Wno-WIDTH -Wno-TIMESCALEMOD -Wno-INITIALDLY --public-flat-rw --top-module tb_equiv_v1_v2 --Mdir obj_eq ../rtl/pkg/conv1_pkg.sv ../rtl/core/mac_pe.sv ../rtl/core/requant_unit.sv ../rtl/core/conv1d_engine.sv ../rtl/mem/sync_rom.sv tb/ref_v1/v1_mac_pe.sv tb/ref_v1/v1_requant_unit.sv tb/ref_v1/v1_conv1d_engine.sv tb_equiv_v1_v2.sv
+%Error: Cannot find file containing module: tb/ref_v1/v1_mac_pe.sv
+%Error: This may be because there's no search path specified with -I<dir>.
+        ... Looked in:
+             tb/ref_v1/v1_mac_pe.sv
+             tb/ref_v1/v1_mac_pe.sv.v
+             tb/ref_v1/v1_mac_pe.sv.sv
+             obj_eq/tb/ref_v1/v1_mac_pe.sv
+             obj_eq/tb/ref_v1/v1_mac_pe.sv.v
+             obj_eq/tb/ref_v1/v1_mac_pe.sv.sv
+%Error: Cannot find file containing module: tb/ref_v1/v1_requant_unit.sv
+%Error: Cannot find file containing module: tb/ref_v1/v1_conv1d_engine.sv
+%Error: Exiting due to 4 error(s)
+make: *** [Makefile:25: equiv] Error 1

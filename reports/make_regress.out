@@ -1,0 +1,128 @@
+cd tb && verilator --cc --exe --build --timing --assert --coverage -CFLAGS -DVTOP_HEADER='\"Vtb_conv1_regress.h\"' -CFLAGS -DVTOP=Vtb_conv1_regress -Wno-fatal -Wno-WIDTH -Wno-TIMESCALEMOD -Wno-INITIALDLY --public-flat-rw --top-module tb_conv1_regress --Mdir obj_rg ../rtl/pkg/conv1_pkg.sv ../rtl/core/mac_pe.sv ../rtl/core/requant_unit.sv ../rtl/core/conv1d_engine.sv ../rtl/mem/sync_rom.sv ../rtl/mem/output_ram.sv ../rtl/bus/conv1_apb_slave.sv ../rtl/top/conv1_accelerator.sv sva/conv1_sva.sv tb_conv1_regress.sv sim_main.cpp
+make[1]: Entering directory '/home/claude/proj/CE2031_Conv1D_v2/tb/obj_rg'
+g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVTOP_HEADER=\"Vtb_conv1_regress.h\" -DVTOP=Vtb_conv1_regress   -fcoroutines -Os -c -o sim_main.o ../sim_main.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVTOP_HEADER=\"Vtb_conv1_regress.h\" -DVTOP=Vtb_conv1_regress   -fcoroutines -c -o verilated.o /usr/share/verilator/include/verilated.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVTOP_HEADER=\"Vtb_conv1_regress.h\" -DVTOP=Vtb_conv1_regress   -fcoroutines -c -o verilated_dpi.o /usr/share/verilator/include/verilated_dpi.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVTOP_HEADER=\"Vtb_conv1_regress.h\" -DVTOP=Vtb_conv1_regress   -fcoroutines -c -o verilated_cov.o /usr/share/verilator/include/verilated_cov.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVTOP_HEADER=\"Vtb_conv1_regress.h\" -DVTOP=Vtb_conv1_regress   -fcoroutines -c -o verilated_timing.o /usr/share/verilator/include/verilated_timing.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVTOP_HEADER=\"Vtb_conv1_regress.h\" -DVTOP=Vtb_conv1_regress   -fcoroutines -c -o verilated_threads.o /usr/share/verilator/include/verilated_threads.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVTOP_HEADER=\"Vtb_conv1_regress.h\" -DVTOP=Vtb_conv1_regress   -fcoroutines -x c++-header Vtb_conv1_regress__pch.h -o Vtb_conv1_regress__pch.h.fast.gch
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVTOP_HEADER=\"Vtb_conv1_regress.h\" -DVTOP=Vtb_conv1_regress   -fcoroutines -include Vtb_conv1_regress__pch.h.fast -c -o Vtb_conv1_regress.o Vtb_conv1_regress.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVTOP_HEADER=\"Vtb_conv1_regress.h\" -DVTOP=Vtb_conv1_regress   -fcoroutines -include Vtb_conv1_regress__pch.h.fast -c -o Vtb_conv1_regress___024root__DepSet_h77369289__0.o Vtb_conv1_regress___024root__DepSet_h77369289__0.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVTOP_HEADER=\"Vtb_conv1_regress.h\" -DVTOP=Vtb_conv1_regress   -fcoroutines -include Vtb_conv1_regress__pch.h.fast -c -o Vtb_conv1_regress___024root__DepSet_h77369289__1.o Vtb_conv1_regress___024root__DepSet_h77369289__1.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVTOP_HEADER=\"Vtb_conv1_regress.h\" -DVTOP=Vtb_conv1_regress   -fcoroutines -include Vtb_conv1_regress__pch.h.fast -c -o Vtb_conv1_regress___024root__DepSet_h77369289__2.o Vtb_conv1_regress___024root__DepSet_h77369289__2.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVTOP_HEADER=\"Vtb_conv1_regress.h\" -DVTOP=Vtb_conv1_regress   -fcoroutines -include Vtb_conv1_regress__pch.h.fast -c -o Vtb_conv1_regress___024root__DepSet_h77369289__3.o Vtb_conv1_regress___024root__DepSet_h77369289__3.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVTOP_HEADER=\"Vtb_conv1_regress.h\" -DVTOP=Vtb_conv1_regress   -fcoroutines -include Vtb_conv1_regress__pch.h.fast -c -o Vtb_conv1_regress___024root__DepSet_h77369289__4.o Vtb_conv1_regress___024root__DepSet_h77369289__4.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVTOP_HEADER=\"Vtb_conv1_regress.h\" -DVTOP=Vtb_conv1_regress   -fcoroutines -include Vtb_conv1_regress__pch.h.fast -c -o Vtb_conv1_regress___024root__DepSet_h23968009__0.o Vtb_conv1_regress___024root__DepSet_h23968009__0.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVTOP_HEADER=\"Vtb_conv1_regress.h\" -DVTOP=Vtb_conv1_regress   -fcoroutines -include Vtb_conv1_regress__pch.h.fast -c -o Vtb_conv1_regress__Dpi.o Vtb_conv1_regress__Dpi.cpp
+g++   -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVTOP_HEADER=\"Vtb_conv1_regress.h\" -DVTOP=Vtb_conv1_regress   -fcoroutines -x c++-header Vtb_conv1_regress__pch.h -o Vtb_conv1_regress__pch.h.slow.gch
+g++   -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVTOP_HEADER=\"Vtb_conv1_regress.h\" -DVTOP=Vtb_conv1_regress   -fcoroutines -include Vtb_conv1_regress__pch.h.slow -c -o Vtb_conv1_regress__ConstPool_0.o Vtb_conv1_regress__ConstPool_0.cpp
+g++   -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVTOP_HEADER=\"Vtb_conv1_regress.h\" -DVTOP=Vtb_conv1_regress   -fcoroutines -include Vtb_conv1_regress__pch.h.slow -c -o Vtb_conv1_regress___024root__Slow.o Vtb_conv1_regress___024root__Slow.cpp
+g++   -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVTOP_HEADER=\"Vtb_conv1_regress.h\" -DVTOP=Vtb_conv1_regress   -fcoroutines -include Vtb_conv1_regress__pch.h.slow -c -o Vtb_conv1_regress___024root__DepSet_h77369289__0__Slow.o Vtb_conv1_regress___024root__DepSet_h77369289__0__Slow.cpp
+g++   -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVTOP_HEADER=\"Vtb_conv1_regress.h\" -DVTOP=Vtb_conv1_regress   -fcoroutines -include Vtb_conv1_regress__pch.h.slow -c -o Vtb_conv1_regress___024root__DepSet_h23968009__0__Slow.o Vtb_conv1_regress___024root__DepSet_h23968009__0__Slow.cpp
+g++   -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVTOP_HEADER=\"Vtb_conv1_regress.h\" -DVTOP=Vtb_conv1_regress   -fcoroutines -include Vtb_conv1_regress__pch.h.slow -c -o Vtb_conv1_regress___024unit__Slow.o Vtb_conv1_regress___024unit__Slow.cpp
+g++   -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVTOP_HEADER=\"Vtb_conv1_regress.h\" -DVTOP=Vtb_conv1_regress   -fcoroutines -include Vtb_conv1_regress__pch.h.slow -c -o Vtb_conv1_regress___024unit__DepSet_he45c3835__0__Slow.o Vtb_conv1_regress___024unit__DepSet_he45c3835__0__Slow.cpp
+g++   -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVTOP_HEADER=\"Vtb_conv1_regress.h\" -DVTOP=Vtb_conv1_regress   -fcoroutines -include Vtb_conv1_regress__pch.h.slow -c -o Vtb_conv1_regress_conv1_pkg__Slow.o Vtb_conv1_regress_conv1_pkg__Slow.cpp
+g++   -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVTOP_HEADER=\"Vtb_conv1_regress.h\" -DVTOP=Vtb_conv1_regress   -fcoroutines -include Vtb_conv1_regress__pch.h.slow -c -o Vtb_conv1_regress_conv1_pkg__DepSet_h94eb402f__0__Slow.o Vtb_conv1_regress_conv1_pkg__DepSet_h94eb402f__0__Slow.cpp
+g++   -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVTOP_HEADER=\"Vtb_conv1_regress.h\" -DVTOP=Vtb_conv1_regress   -fcoroutines -include Vtb_conv1_regress__pch.h.slow -c -o Vtb_conv1_regress__Syms.o Vtb_conv1_regress__Syms.cpp
+echo "" > Vtb_conv1_regress__ALL.verilator_deplist.tmp
+Archive ar -rcs Vtb_conv1_regress__ALL.a Vtb_conv1_regress.o Vtb_conv1_regress___024root__DepSet_h77369289__0.o Vtb_conv1_regress___024root__DepSet_h77369289__1.o Vtb_conv1_regress___024root__DepSet_h77369289__2.o Vtb_conv1_regress___024root__DepSet_h77369289__3.o Vtb_conv1_regress___024root__DepSet_h77369289__4.o Vtb_conv1_regress___024root__DepSet_h23968009__0.o Vtb_conv1_regress__Dpi.o Vtb_conv1_regress__ConstPool_0.o Vtb_conv1_regress___024root__Slow.o Vtb_conv1_regress___024root__DepSet_h77369289__0__Slow.o Vtb_conv1_regress___024root__DepSet_h23968009__0__Slow.o Vtb_conv1_regress___024unit__Slow.o Vtb_conv1_regress___024unit__DepSet_he45c3835__0__Slow.o Vtb_conv1_regress_conv1_pkg__Slow.o Vtb_conv1_regress_conv1_pkg__DepSet_h94eb402f__0__Slow.o Vtb_conv1_regress__Syms.o
+g++     sim_main.o verilated.o verilated_dpi.o verilated_cov.o verilated_timing.o verilated_threads.o Vtb_conv1_regress__ALL.a    -pthread -lpthread -latomic   -o Vtb_conv1_regress
+rm Vtb_conv1_regress__ALL.verilator_deplist.tmp
+make[1]: Leaving directory '/home/claude/proj/CE2031_Conv1D_v2/tb/obj_rg'
+cd tb && COV_FILE=../reports/regress_cov.dat ./obj_rg/Vtb_conv1_regress | tee ../reports/regress_stdout.log
+==== CE2031 Conv1D accelerator v2 : APB regression ====
+[T1] register defaults
+[T2] error response and read-only behaviour
+[T3] real ECG windows (golden = expected_conv1.hex)
+  real slot 0: full 5000-output APB readback, 0 mismatches
+  real slot 1: 5000 writes, 5000 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  real slot 2: 5000 writes, 5000 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  real slot 3: 5000 writes, 5000 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+[T4] DONE clear on new START, invalid observation positions
+[T5] reset during computation
+  after-reset slot 2: 5000 writes, 728 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+[T6] constrained-random scenarios (12 x 4 windows)
+  scenario 0
+  scn00 slot 0: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn00 slot 1: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn00 slot 2: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn00 slot 3: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scenario 1
+  scn01 slot 0: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn01 slot 1: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn01 slot 2: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn01 slot 3: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scenario 2
+  scn02 slot 0: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn02 slot 1: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn02 slot 2: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn02 slot 3: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scenario 3
+  scn03 slot 0: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn03 slot 1: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn03 slot 2: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn03 slot 3: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scenario 4
+  scn04 slot 0: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn04 slot 1: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn04 slot 2: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn04 slot 3: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scenario 5
+  scn05 slot 0: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn05 slot 1: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn05 slot 2: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn05 slot 3: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scenario 6
+  scn06 slot 0: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn06 slot 1: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn06 slot 2: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn06 slot 3: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scenario 7
+  scn07 slot 0: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn07 slot 1: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn07 slot 2: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn07 slot 3: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scenario 8
+  scn08 slot 0: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn08 slot 1: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn08 slot 2: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn08 slot 3: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scenario 9
+  scn09 slot 0: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn09 slot 1: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn09 slot 2: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn09 slot 3: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scenario 10
+  scn10 slot 0: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn10 slot 1: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn10 slot 2: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn10 slot 3: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scenario 11
+  scn11 slot 0: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn11 slot 1: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn11 slot 2: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+  scn11 slot 3: 5000 writes, 67 APB reads, trace_err=0 apb_err=0, busy=155001 cycles
+---- functional coverage ----
+  window slots 0..3        : 4/4
+  real ECG windows         : 4/4
+  output channels 0..7     : 8/8
+  position classes         : 5/5 (first, left pad, middle, right pad, last)
+  value classes            : 3/3 (zero, linear, saturated 127)
+  random scenarios         : 12/12
+  APB error response       : 1/1
+  START rejected when busy : 1/1
+  DONE cleared by START    : 1/1
+  reset during run         : 1/1
+  invalid obs position     : 1/1
+  TOTAL functional bins    : 41/41 (100%)
+runs started: 55, checks: 292, errors: 0
+PASS tb_conv1_regress: all checks passed
+- tb_conv1_regress.sv:322: Verilog $finish
+[SVA] conv1_apb_slave: end of simulation, no assertion violated
+[SVA] conv1d_engine: end of simulation, no assertion violated
+cd reports && verilator_coverage --annotate annotated_cov --annotate-min 1 regress_cov.dat > coverage_summary.txt
+%Error: Can't read sva/conv1_sva.sv
+%Error: Exiting due to 1 error(s)
+make: *** [Makefile:22: regress] Error 1
+ALLDONE

@@ -1,0 +1,6 @@
+slot 0: v2 done after 155001 cycles (v1 done=1 at same time)
+slot 1: v2 done after 155001 cycles (v1 done=1 at same time)
+slot 2: v2 done after 155001 cycles (v1 done=1 at same time)
+slot 3: v2 done after 155001 cycles (v1 done=1 at same time)
+compared cycles=620026, output writes=20000, mismatches=0
+PASS: v2 engine is cycle-for-cycle identical to v1 on all ports

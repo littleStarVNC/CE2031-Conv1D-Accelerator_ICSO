@@ -1,0 +1,12 @@
+00  uniform random                         zeros=10099  sat127= 4082  max=127
+01  gaussian sigma=20                      zeros=10362  sat127=  335  max=127
+02  real ECG + noise                       zeros=10543  sat127=    0  max=122
+03  sparse (80% zero)                      zeros=10887  sat127= 1164  max=127
+04  rails: +127, -127, 0, alternating      zeros=11871  sat127=  639  max=127
+05  sign-matched ch0..3                    zeros= 9473  sat127= 6951  max=127
+06  sign-matched ch4..7                    zeros=10179  sat127= 6957  max=127
+07  boundary impulses                      zeros=12495  sat127=    9  max=127
+08  random walk                            zeros=10247  sat127=   12  max=127
+09  uniform random (2)                     zeros=10034  sat127= 4264  max=127
+10  square wave                            zeros=10535  sat127= 3150  max=127
+11  ramp / saw                             zeros=10803  sat127=  439  max=127
