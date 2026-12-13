@@ -4,3 +4,6 @@ obj_dir/
 *.a
 __pycache__/
 *.vcd
+
+fpga/db/
+fpga/incremental_db/

@@ -6,6 +6,8 @@
 #   make gate      gate-level (Yosys netlist) vs RTL
 #   make yosys     generic synthesis + gate netlist + cell statistics
 #   make mutation  inject 7 bugs, check that the benches catch all of them
+#   make wave      dump reports/conv1_v2_wave.vcd (open with GTKWave, slide 10)
+#   make demo      print the HEX/LED outputs of the 3 demo points (slide 12)
 #   make all       everything above
 VFLAGS = -Wno-fatal -Wno-WIDTH -Wno-TIMESCALEMOD -Wno-INITIALDLY --public-flat-rw
 PKG    = rtl/pkg/conv1_pkg.sv
@@ -13,7 +15,7 @@ CORE   = $(PKG) rtl/core/mac_pe.sv rtl/core/requant_unit.sv rtl/core/conv1d_engi
 ACC    = $(CORE) rtl/mem/output_ram.sv rtl/bus/conv1_apb_slave.sv rtl/top/conv1_accelerator.sv
 DE2    = $(ACC) rtl/bus/apb_master_ctrl.sv rtl/top/de2_conv1_demo.sv
 REF    = ref_v1/v1_mac_pe.sv ref_v1/v1_requant_unit.sv ref_v1/v1_conv1d_engine.sv
-.PHONY: all regress equiv de2 gate yosys mutation clean-sim
+.PHONY: all regress equiv de2 gate yosys mutation clean-sim wave demo
 all: equiv gate de2 regress yosys mutation
 
 regress:
@@ -38,3 +40,12 @@ gate: yosys
 
 mutation:
 	scripts/mutation_check.sh
+
+wave:
+	cd tb && verilator --binary --timing --trace $(VFLAGS) --top-module tb_wave --Mdir obj_wave $(addprefix ../,$(ACC)) tb_wave.sv
+	cd tb && ./obj_wave/Vtb_wave
+	@ls -l reports/conv1_v2_wave.vcd 2>/dev/null || ls -l ../reports/conv1_v2_wave.vcd
+
+demo:
+	cd tb && verilator --binary --timing $(VFLAGS) --top-module tb_de2_show --Mdir obj_show $(addprefix ../,$(DE2)) tb_de2_show.sv
+	cd tb && ./obj_show/Vtb_de2_show | tee ../reports/de2_demo_points.txt
